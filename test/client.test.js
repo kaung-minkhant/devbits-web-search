@@ -1,8 +1,10 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+import { describe, test, expect, jest } from '@jest/globals';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
 
-const source = fs.readFileSync(path.join(__dirname, '../src/client.js'), 'utf8');
+const source = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/client.js'), 'utf8');
 const ENTRY_ID = 'devbits-web-search';
 
 /** A small hook runner tests event and lifecycle behavior without a DOM package. */

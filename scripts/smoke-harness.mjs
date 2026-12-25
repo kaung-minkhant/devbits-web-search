@@ -43,7 +43,7 @@ try {
 const [{ Context, Service }, { Loader }, { SystemPrompt }, { ToolRuntime }, { WebRuntime }, toolWeb, { SettingsForms }, connectionPlugin, { WebServer }] = runtime;
 const pluginRoot = process.env.DSH_PLUGIN_DIR ? path.resolve(process.env.DSH_PLUGIN_DIR) : fileURLToPath(new URL('../', import.meta.url));
 const pluginRequire = createRequire(path.join(pluginRoot, 'package.json'));
-const plugin = pluginRequire('devbits-web-search');
+const plugin = await import(pathToFileURL(pluginRequire.resolve('devbits-web-search')).href);
 const axios = pluginRequire('axios');
 const originalGet = axios.get;
 const originalPost = axios.post;

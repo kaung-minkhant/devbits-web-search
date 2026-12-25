@@ -1,7 +1,5 @@
-'use strict';
-
-const { isIP } = require('node:net');
-const { SearchError } = require('../errors');
+import { isIP } from 'node:net';
+import { SearchError } from '../errors.js';
 const fail = message => { throw new SearchError(message, { code: 'INVALID_INSTANCE', engine: 'searxng' }); };
 
 function localHost(hostname) {
@@ -64,4 +62,4 @@ function parse(data) {
   };
 }
 
-module.exports = { normalizeInstance, isAvailable, headers, parse };
+export { normalizeInstance, isAvailable, headers, parse };

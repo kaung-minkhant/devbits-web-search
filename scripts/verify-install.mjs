@@ -16,12 +16,13 @@ try {
   await writeFile(path.join(temp, 'package.json'), JSON.stringify({ name: 'devbits-install-check', version: '1.0.0', private: true }));
   execFileSync(npm, ['install', '--ignore-scripts', '--omit=dev', '--no-audit', '--no-fund', path.join(temp, packed.filename)], { cwd: temp, env, stdio: 'pipe' });
   const pluginRoot = path.join(temp, 'node_modules/devbits-web-search');
-  const report = execFileSync(process.execPath, ['-e', `
-    const assert = require('node:assert/strict');
-    const { createRequire } = require('node:module');
+  const report = execFileSync(process.execPath, ['--input-type=module', '-e', `
+    import assert from 'node:assert/strict';
+    import { createRequire } from 'node:module';
+    import { pathToFileURL } from 'node:url';
     const installed = createRequire(process.cwd() + '/package.json');
-    const plugin = installed('devbits-web-search');
-    const Client = installed('devbits-web-search/search-client');
+    const plugin = await import(pathToFileURL(installed.resolve('devbits-web-search')).href);
+    const { default: Client } = await import(pathToFileURL(installed.resolve('devbits-web-search/search-client')).href);
     assert.equal(typeof plugin.apply, 'function');
     assert.equal(new Client().config.defaultEngine, 'duckduckgo');
     assert.equal(new Client().isAvailable('searxng'), false);

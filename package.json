@@ -1,6 +1,7 @@
 {
   "name": "devbits-web-search",
   "version": "0.1.0",
+  "type": "module",
   "description": "Web search for local models in DeepSeek Harness. DuckDuckGo by default, optional SearXNG and API providers.",
   "homepage": "https://devbits.xyz",
   "repository": {
@@ -67,7 +68,7 @@
     }
   },
   "scripts": {
-    "test": "jest --runInBand",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
     "test:harness": "node scripts/smoke-harness.mjs",
     "test:package": "node scripts/verify-package.mjs",
     "prepublishOnly": "npm test && npm run test:package",

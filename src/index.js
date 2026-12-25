@@ -1,9 +1,7 @@
-'use strict';
-
-const axios = require('axios');
-const { SearchError } = require('./errors');
-const { normalizeFilters, assertDateRange, allowsUrl, applyProviderFilters } = require('./filters');
-const searxng = require('./providers/searxng');
+import axios from 'axios';
+import { SearchError } from './errors.js';
+import { normalizeFilters, assertDateRange, allowsUrl, applyProviderFilters } from './filters.js';
+import * as searxng from './providers/searxng.js';
 
 const DEFAULT_TIMEOUT_MS = 15000;
 const MAX_TIMEOUT_MS = 120000;
@@ -457,4 +455,4 @@ class WebSearchPlugin {
   }
 }
 
-module.exports = WebSearchPlugin;
+export { WebSearchPlugin as default };

@@ -7,7 +7,7 @@ npm install devbits-web-search
 ```
 
 ```js
-const { create } = require('devbits-web-search');
+import { create } from 'devbits-web-search';
 
 async function main() {
   const client = await create();

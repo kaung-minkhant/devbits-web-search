@@ -1,12 +1,10 @@
-'use strict';
-
-const WebSearchPlugin = require('./index');
-const { Config, resolveConfig, resolveLimits } = require('./settings');
-const { RequestGovernor } = require('./request-limits');
-const { CHANNEL, createDiagnostics } = require('./diagnostics');
+import WebSearchPlugin from './index.js';
+import { Config, resolveConfig, resolveLimits } from './settings.js';
+import { RequestGovernor } from './request-limits.js';
+import { CHANNEL, createDiagnostics } from './diagnostics.js';
 
 const PROVIDER_ID = 'local-web-search';
-const { INSTANT_ANSWER_NOTICE, resultNotice } = require('./notices');
+import { INSTANT_ANSWER_NOTICE, resultNotice } from './notices.js';
 
 /** Register a provider for the native Harness web_search tool. Cordis owns disposal. */
 function apply(ctx, config = {}) {
@@ -69,10 +67,7 @@ function apply(ctx, config = {}) {
 
 // Named exports form the Cordis plugin contract. The standalone client is also
 // available for scripts that used the package's documented create() API.
-exports.name = 'web-search';
-exports.inject = ['web'];
-exports.Config = Config;
-exports.apply = apply;
-exports.PROVIDER_ID = PROVIDER_ID;
-exports.WebSearchPlugin = WebSearchPlugin;
-exports.create = (config) => WebSearchPlugin.create(config);
+export const name = 'web-search';
+export const inject = ['web'];
+export { Config, apply, PROVIDER_ID, WebSearchPlugin };
+export const create = (config) => WebSearchPlugin.create(config);

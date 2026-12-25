@@ -1,7 +1,9 @@
-const axios = require('axios');
-const { inspect } = require('node:util');
-const Client = require('../src/index');
-jest.mock('axios');
+import { describe, test, expect, jest } from '@jest/globals';
+import { inspect } from 'node:util';
+
+jest.unstable_mockModule('axios', () => ({ default: { get: jest.fn(), post: jest.fn() } }));
+const axios = (await import('axios')).default;
+const { default: Client } = await import('../src/index.js');
 const create = (config = {}, filters) => new Client({ defaultEngine: 'searxng', engines: { searxng: { instanceUrl: 'http://localhost:8080', ...config } }, filters });
 beforeEach(() => jest.resetAllMocks());
 

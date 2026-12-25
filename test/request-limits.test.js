@@ -1,4 +1,5 @@
-const { RequestGovernor, RequestLimitError } = require('../src/request-limits');
+import { describe, test, expect, jest } from '@jest/globals';
+import { RequestGovernor, RequestLimitError } from '../src/request-limits.js';
 
 function deferred() {
   let resolve;

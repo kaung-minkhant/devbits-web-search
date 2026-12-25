@@ -1,5 +1,3 @@
-'use strict';
-
 class SearchError extends Error {
   constructor(message, { code, engine, status, cause, retryAfterMs } = {}) {
     super(message, cause === undefined ? undefined : { cause });
@@ -11,4 +9,4 @@ class SearchError extends Error {
   }
 }
 
-module.exports = { SearchError };
+export { SearchError };

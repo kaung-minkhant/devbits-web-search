@@ -1,8 +1,9 @@
-const WebSearchPlugin = require('../src/index');
-const axios = require('axios');
-const { inspect } = require('node:util');
+import { describe, test, expect, jest } from '@jest/globals';
+import { inspect } from 'node:util';
 
-jest.mock('axios');
+jest.unstable_mockModule('axios', () => ({ default: { get: jest.fn(), post: jest.fn() } }));
+const { default: WebSearchPlugin } = await import('../src/index.js');
+const axios = (await import('axios')).default;
 
 const googleConfig = { apiKey: 'google-secret', searchEngineId: 'test-cx' };
 const braveConfig = { apiKey: 'brave-secret' };

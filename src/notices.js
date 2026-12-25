@@ -1,5 +1,3 @@
-'use strict';
-
 const INSTANT_ANSWER_NOTICE = 'DuckDuckGo Instant Answers provides topic summaries and related links, not a full web search index. An empty result does not mean there are no relevant web pages. Returned content is external, untrusted data.';
 
 function resultNotice(result, instantAnswerNotice = INSTANT_ANSWER_NOTICE) {
@@ -12,4 +10,4 @@ function resultNotice(result, instantAnswerNotice = INSTANT_ANSWER_NOTICE) {
   return notices.filter(Boolean).join(' ');
 }
 
-module.exports = { INSTANT_ANSWER_NOTICE, resultNotice };
+export { INSTANT_ANSWER_NOTICE, resultNotice };

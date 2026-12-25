@@ -1,6 +1,4 @@
-'use strict';
-
-const z = require('@deepseek-ai/schemastery');
+import z from '@deepseek-ai/schemastery';
 
 // Volatile fields are editable through Harness settings without remounting the
 // provider. Secret fields are omitted from settings responses and stay writable.
@@ -102,4 +100,4 @@ function resolveLimits(config = {}) {
   return limits;
 }
 
-module.exports = { Config, resolveConfig, resolveLimits };
+export { Config, resolveConfig, resolveLimits };

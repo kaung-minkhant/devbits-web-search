@@ -1,5 +1,3 @@
-'use strict';
-
 const WINDOW_MS = 60000;
 const DEFAULTS = { maxRequestsPerMinute: 20, minIntervalMs: 1000, maxPending: 10 };
 
@@ -214,4 +212,4 @@ class RequestGovernor {
   }
 }
 
-module.exports = { RequestGovernor, RequestLimitError };
+export { RequestGovernor, RequestLimitError };

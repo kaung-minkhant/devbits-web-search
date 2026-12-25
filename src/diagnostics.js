@@ -1,6 +1,4 @@
-'use strict';
-
-const { resultNotice } = require('./notices');
+import { resultNotice } from './notices.js';
 
 const CHANNEL = '/devbits-web-search';
 const ENTRY_ID = 'devbits-web-search';
@@ -90,4 +88,4 @@ function createDiagnostics({ settings, executeSearch, notice, now = Date.now }) 
   };
 }
 
-module.exports = { CHANNEL, createDiagnostics };
+export { CHANNEL, createDiagnostics };

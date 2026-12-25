@@ -1,4 +1,5 @@
-const { CHANNEL, createDiagnostics } = require('../src/diagnostics');
+import { describe, test, expect, jest } from '@jest/globals';
+import { CHANNEL, createDiagnostics } from '../src/diagnostics.js';
 
 describe('saved-configuration search diagnostics', () => {
   let settings;

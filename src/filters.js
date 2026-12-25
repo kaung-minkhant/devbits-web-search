@@ -1,6 +1,4 @@
-'use strict';
-
-const { SearchError } = require('./errors');
+import { SearchError } from './errors.js';
 
 const DATE_RANGES = ['any', 'day', 'week', 'month', 'year'];
 const DAYS = { day: 1, week: 7, month: 30, year: 365 };
@@ -69,4 +67,4 @@ function applyProviderFilters(engine, filters, params, body, now = Date.now()) {
   } else if (engine === 'searxng' && dateRange !== 'any') params.time_range = dateRange;
 }
 
-module.exports = { normalizeDomains, normalizeFilters, assertDateRange, allowsUrl, applyProviderFilters };
+export { normalizeDomains, normalizeFilters, assertDateRange, allowsUrl, applyProviderFilters };

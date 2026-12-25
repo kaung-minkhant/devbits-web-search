@@ -1,7 +1,9 @@
-const axios = require('axios');
-const Client = require('../src/index');
-const { normalizeDomains, allowsUrl, normalizeFilters } = require('../src/filters');
-jest.mock('axios');
+import { describe, test, expect, jest } from '@jest/globals';
+
+jest.unstable_mockModule('axios', () => ({ default: { get: jest.fn(), post: jest.fn() } }));
+const axios = (await import('axios')).default;
+const { default: Client } = await import('../src/index.js');
+const { normalizeDomains, allowsUrl, normalizeFilters } = await import('../src/filters.js');
 beforeEach(() => jest.resetAllMocks());
 
 test('normalizes case, IDNs, trailing dots and duplicates', () => {

@@ -2,7 +2,7 @@
 /** Verify the actual npm tarball without publishing or installing packages. */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,18 +61,21 @@ try {
   const locale = JSON.parse(await readFile(path.join(packageRoot, 'locale/en.json'), 'utf8'));
   assert.equal(locale.meta.title, 'DevBits Web Search', 'The native Harness plugin title must carry the public brand');
 
-  // Load the extracted package, reusing installed dependencies through NODE_PATH.
+  // Load the extracted package, reusing installed dependencies. ESM imports do
+  // not honour NODE_PATH, so link node_modules into the extraction instead.
   // The package itself is resolved by its public name and exports from the tarball.
-  execFileSync(process.execPath, ['-e', String.raw`
-    const assert = require('node:assert/strict');
-    const fs = require('node:fs');
-    const path = require('node:path');
-    const vm = require('node:vm');
-    const { createRequire } = require('node:module');
+  await symlink(path.join(projectRoot, 'node_modules'), path.join(packageRoot, 'node_modules'), 'junction');
+  execFileSync(process.execPath, ['--input-type=module', '-e', String.raw`
+    import assert from 'node:assert/strict';
+    import fs from 'node:fs';
+    import path from 'node:path';
+    import vm from 'node:vm';
+    import { createRequire } from 'node:module';
+    import { pathToFileURL } from 'node:url';
     const packaged = createRequire(path.join(process.argv[1], 'package.json'));
     const manifest = packaged('./package.json');
-    const plugin = packaged(manifest.name);
-    const Client = packaged(manifest.name + '/search-client');
+    const plugin = await import(pathToFileURL(packaged.resolve(manifest.name)).href);
+    const { default: Client } = await import(pathToFileURL(packaged.resolve(manifest.name + '/search-client')).href);
     assert.equal(typeof plugin.apply, 'function');
     assert.ok(plugin.inject.includes('web'));
     assert.equal(plugin.WebSearchPlugin, Client);

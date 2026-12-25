@@ -1,6 +1,4 @@
-'use strict';
-
-const { create } = require('.');
+import { create } from './src/plugin.js';
 
 async function main() {
   const query = process.argv.slice(2).join(' ').trim();

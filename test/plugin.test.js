@@ -1,13 +1,7 @@
-// Schemastery's CommonJS entry requires an ESM dependency. Use Node's native
-// loader (as Harness does) because Jest 29 cannot perform that interop itself.
-jest.mock('@deepseek-ai/schemastery', () => {
-  const nativeRequire = process.getBuiltinModule('module').createRequire(__filename);
-  return nativeRequire('@deepseek-ai/schemastery');
-});
-
-const plugin = require('..');
-const WebSearchPlugin = require('../src/index');
-const axios = require('axios');
+import { describe, test, expect, jest } from '@jest/globals';
+import * as plugin from '../src/plugin.js';
+import WebSearchPlugin from '../src/index.js';
+import axios from 'axios';
 
 describe('DeepSeek Harness provider integration', () => {
   let search;
